@@ -1,62 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List Application</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pressure Washer Animation - Demo</title>
+  <link rel="stylesheet" href="lib/pressure-washer.css">
+  <link rel="stylesheet" href="styles/demo.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>My To-Do List</h1>
-            <p class="subtitle">Stay organized and productive</p>
-        </header>
-
-        <div class="input-section">
-            <div class="input-group">
-                <input 
-                    type="text" 
-                    id="todoInput" 
-                    class="todo-input" 
-                    placeholder="Add a new task..."
-                    autocomplete="off"
-                >
-                <button id="addBtn" class="add-btn">Add Task</button>
-            </div>
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="active">Active</button>
-                <button class="filter-btn" data-filter="completed">Completed</button>
-            </div>
-        </div>
-
-        <div class="stats">
-            <span class="stat-item">
-                <strong id="totalCount">0</strong> Total
-            </span>
-            <span class="stat-item">
-                <strong id="activeCount">0</strong> Active
-            </span>
-            <span class="stat-item">
-                <strong id="completedCount">0</strong> Completed
-            </span>
-        </div>
-
-        <ul id="todoList" class="todo-list">
-            <!-- Tasks will be added here -->
-        </ul>
-
-        <div class="empty-state">
-            <p>No tasks yet. Add one to get started! 🚀</p>
-        </div>
-
-        <div class="actions">
-            <button id="clearCompleted" class="clear-btn">Clear Completed</button>
-            <button id="clearAll" class="clear-all-btn">Clear All</button>
-        </div>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Premium Pressure Washer Animation</h1>
+      <p class="hero-subtitle">Scroll down to witness a cinematic cleaning effect</p>
+      <div class="scroll-indicator">
+        <span>↓</span>
+      </div>
     </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- Pressure Washer Transition -->
+  <div id="pw-transition" class="pw-container"></div>
+
+  <!-- Revealed Content Section -->
+  <section class="content-section">
+    <div class="content-wrapper">
+      <h2>Revealed Content</h2>
+      <p class="content-text">
+        The pressure washer animation creates a stunning visual transition as you scroll.
+        This effect combines realistic physics, smooth particle effects, and cinematic polish
+        to create an unforgettable user experience.
+      </p>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🏄 Realistic Physics</h3>
+          <p>Water spray dynamics with accurate pressure, particle gravity, and air resistance.</p>
+        </div>
+        <div class="feature-card">
+          <h3>⚡ High Performance</h3>
+          <p>Optimized for 60 FPS on desktop and smooth playback on mobile devices.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🎨 Cinematic Quality</h3>
+          <p>Premium visual effects with droplets, mist, and reflections for depth.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📦 Easy Integration</h3>
+          <p>Drop-in component with simple initialization and extensive customization options.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Configuration Section -->
+  <section class="config-section">
+    <div class="config-wrapper">
+      <h2>Customization</h2>
+      <p>Adjust the effect parameters in real-time:</p>
+      
+      <div class="control-panel">
+        <div class="control-group">
+          <label for="intensity-slider">Spray Intensity:</label>
+          <input type="range" id="intensity-slider" min="0.5" max="1.5" step="0.1" value="1.0">
+          <span id="intensity-value">1.0</span>
+        </div>
+        
+        <div class="control-group">
+          <label for="particle-slider">Particle Count:</label>
+          <input type="range" id="particle-slider" min="50" max="300" step="10" value="150">
+          <span id="particle-value">150</span>
+        </div>
+        
+        <div class="control-group">
+          <label for="spread-slider">Spray Spread:</label>
+          <input type="range" id="spread-slider" min="20" max="80" step="5" value="45">
+          <span id="spread-value">45°</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integration Guide -->
+  <section class="guide-section">
+    <div class="guide-wrapper">
+      <h2>Integration Guide</h2>
+      
+      <div class="code-block">
+        <h3>Step 1: Include the library</h3>
+        <pre><code>&lt;link rel="stylesheet" href="pressure-washer.css"&gt;
+&lt;script src="pressure-washer.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h3>Step 2: Create a container</h3>
+        <pre><code>&lt;div id="transition-section" class="pw-container"&gt;&lt;/div&gt;</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h3>Step 3: Initialize with one line</h3>
+        <pre><code>initPressureWashTransition({
+  container: '#transition-section',
+  intensity: 1.1,
+  particleCount: 150
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2024 Pressure Washer Animation Library | Premium Web Effects</p>
+  </footer>
+
+  <!-- Library -->
+  <script src="lib/pressure-washer.js"></script>
+  
+  <!-- Demo Initialization -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize the main pressure washer effect
+      const pwInstance = initPressureWashTransition({
+        container: '#pw-transition',
+        intensity: 1.0,
+        particleCount: 150,
+        wand: {
+          spreadAngle: 45
+        }
+      });
+
+      // Real-time control panel
+      const intensitySlider = document.getElementById('intensity-slider');
+      const particleSlider = document.getElementById('particle-slider');
+      const spreadSlider = document.getElementById('spread-slider');
+      
+      intensitySlider.addEventListener('input', function(e) {
+        document.getElementById('intensity-value').textContent = e.target.value;
+        if (pwInstance.updateConfig) {
+          pwInstance.updateConfig({ intensity: parseFloat(e.target.value) });
+        }
+      });
+      
+      particleSlider.addEventListener('input', function(e) {
+        document.getElementById('particle-value').textContent = e.target.value;
+        if (pwInstance.updateConfig) {
+          pwInstance.updateConfig({ particleCount: parseInt(e.target.value) });
+        }
+      });
+      
+      spreadSlider.addEventListener('input', function(e) {
+        document.getElementById('spread-value').textContent = e.target.value + '°';
+        if (pwInstance.updateConfig) {
+          pwInstance.updateConfig({ wand: { spreadAngle: parseInt(e.target.value) } });
+        }
+      });
+
+      // Smooth scroll animations
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>

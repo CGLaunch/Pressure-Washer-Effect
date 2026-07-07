@@ -1,0 +1,42 @@
+/**
+ * Pressure Washer Animation Library - Core Styles
+ * 
+ * These styles are essential for proper rendering and performance.
+ * Minimal footprint: optimize for performance without sacrificing quality.
+ */
+
+/* Main container styling */
+.pw-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  /* Enable hardware acceleration for smooth animation */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Canvas element optimization */
+.pw-container canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Crisp pixel rendering */
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Global smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile optimization - prevent flickering */
+.pw-container * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
